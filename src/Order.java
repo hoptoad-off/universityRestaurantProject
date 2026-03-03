@@ -1,5 +1,5 @@
 import java.util.Scanner;
-public class Order implements Bill{
+public class Order extends Menu implements Bill{
     void makeOrder()
     {
         byte quantity;
@@ -25,6 +25,8 @@ public class Order implements Bill{
 
     @Override
     public String checkStatus(boolean status) {
+        Menu menu =  new Menu();
+
         return status ? "Bill is issued" : "Bill is not issued"; //wwqr eewr qwer
     }
 }
