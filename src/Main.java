@@ -1,14 +1,37 @@
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        /*
-        ParttimeStaff pt=new ParttimeStaff();
-        String firstName="shirin";
-        pt.signContract(firstName,true);
-        System.out.println(pt.paySalary(200.5f,10));
-       */
-        Order o=new Order();
-        o.makeOrder();
-        o.bake(10,"Turkish");
-        //o.calculatePrice();
+        try{
+            File file = new File("menu.txt");
+
+            FileWriter writeIn = new FileWriter(file);
+            writeIn.close();
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        finally{
+
+        }
+
+        Order order = new Order();
+
+        Scanner scanner = new Scanner(System.in);
+
+        try{
+
+        System.out.println("Quantity of purchases:");
+        int purchases = scanner.nextInt();
+        System.out.println("Quantity of months:");
+        int monthsNo = scanner.nextInt();
+            order.avgPerMonth(purchases,monthsNo);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

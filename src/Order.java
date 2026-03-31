@@ -7,20 +7,34 @@ public class Order implements Bill{
 
         Scanner s=new Scanner(System.in);
 
-        System.out.print("Please enter the number of order");
-        quantity=s.nextByte();
-        System.out.println();
+        try{
+            System.out.print("Please enter the number of order");
+            quantity=s.nextByte();
+            System.out.println();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
-        System.out.print("Please enter the price");
-        price=s.nextFloat();
-        System.out.println();
+        try{
+            System.out.print("Please enter the price");
+            price=s.nextFloat();
+            System.out.println();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 
-
+    public void avgPerMonth(int totalPurchases, int noOfMonth)
+    {
+        try{
+            System.out.println(totalPurchases/noOfMonth);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     public void bake(int quantity, String breadType){
         System.out.println("quantity is: "+quantity+" and the bread type is: "+breadType);
-
     }
 
     @Override
